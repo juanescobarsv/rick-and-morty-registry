@@ -1,0 +1,47 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MockedProvider } from "@apollo/client/testing";
+import App from "./App";
+import { detailMock, listMock } from "./test/fixtures";
+
+const renderApp = () =>
+  render(
+    <MockedProvider mocks={[listMock(1, ["1"], null), detailMock(2)] as never}>
+      <App />
+    </MockedProvider>,
+  );
+
+describe("App", () => {
+  beforeEach(() => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+  });
+
+  it("toggles the theme and persists it", async () => {
+    renderApp();
+    const toggle = screen.getByRole("button", { name: "Toggle theme" });
+    expect(document.body.className).toBe("");
+    await userEvent.click(toggle);
+    expect(document.body.className).toBe("dark-mode");
+    expect(localStorage.getItem("theme")).toBe("dark");
+    await userEvent.click(toggle);
+    expect(document.body.className).toBe("");
+    expect(localStorage.getItem("theme")).toBe("light");
+  });
+
+  it("starts in dark mode when saved", () => {
+    localStorage.setItem("theme", "dark");
+    renderApp();
+    expect(document.body.className).toBe("dark-mode");
+  });
+
+  it("selecting a character shows its details", async () => {
+    renderApp();
+    expect(
+      screen.getByText("Select a character to see the details"),
+    ).toBeInTheDocument();
+    await userEvent.click(await screen.findByText("Name 1"));
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Rick Sanchez" }),
+    ).toBeInTheDocument();
+  });
+});

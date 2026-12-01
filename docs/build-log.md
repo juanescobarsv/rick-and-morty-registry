@@ -1,0 +1,18 @@
+# Build log
+
+## 2026-12-01 Baseline (polish run, no PR)
+
+- Stack from the lockfile: React 19.1.0, @apollo/client 3.13.8, graphql 16.11.0, Vite 6.4.6, TypeScript 5.8.3, ESLint 9.27.0. Package manager: npm.
+- `npm ci` failed: the registry's curation policy blocks the locked vite 6.3.5, postcss 8.5.3, rollup 4.41.1 and flatted 3.3.3 (critical CVEs). Fixed with `npm update vite postcss rollup flatted` (in-range patch/minor bumps; vite now 6.4.6). No major upgrades.
+- Before this run: `npm run lint` clean, `npm run build` passes (388 kB JS, 118 kB gzip). No tests, no CI, no typecheck script.
+- README claims checked against code: "CSS Modules" is wrong (plain `.css` files imported globally in `src/App.tsx`); "NPM" correct; "SF Pro Display" is not loaded anywhere in `src` or `index.html` (to verify in the docs PR); the preview image path exists. Dead code noted for the hygiene PR: `console.log` calls in `CharacterCard`, commented-out code in `main.tsx` and `utils`.
+
+## Branch ledger
+
+| Branch          | Task                                                               | PR     |
+| --------------- | ------------------------------------------------------------------ | ------ |
+| polish/tests-ci | Vitest, Testing Library, Apollo MockedProvider, Playwright e2e, CI | see PR |
+
+## Decisions
+
+See docs/decisions.md (ADR-001 keep design, ADR-002 keep npm, ADR-003 test mocking).
