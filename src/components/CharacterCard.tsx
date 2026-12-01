@@ -12,13 +12,19 @@ const CharacterCard: React.FC<CharacterCardProps> = ({
   onClick,
   isSelected,
 }) => {
-  console.log("CharacterCard rendered. Character prop:", character);
-  console.log("Character name:", character?.name);
-
   return (
     <div
       className={`character-card ${isSelected ? "selected" : ""}`}
+      role="button"
+      tabIndex={0}
+      aria-pressed={isSelected}
       onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick();
+        }
+      }}
     >
       <div>
         <h3 className="character-card-name">{character.name}</h3>

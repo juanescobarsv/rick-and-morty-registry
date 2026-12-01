@@ -63,7 +63,6 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({ characterId }) => {
         <p>
           <strong>Species:</strong> {character.species}
         </p>
-        {/* Removed: Type, as per requirements */}
         <p>
           <strong>Gender:</strong> {character.gender}
         </p>

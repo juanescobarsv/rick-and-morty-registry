@@ -11,7 +11,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "e2e": "npm run build && playwright test"
+    "e2e": "npm run build && playwright test",
+    "format:check": "prettier --check src e2e docs *.ts *.js *.json"
   },
   "dependencies": {
     "@apollo/client": "^3.13.8",

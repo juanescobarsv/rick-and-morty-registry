@@ -37,10 +37,6 @@ function scrollToBottom(el: HTMLElement) {
 }
 
 describe("CharacterList", () => {
-  beforeEach(() => {
-    vi.spyOn(console, "log").mockImplementation(() => {});
-  });
-
   it("renders the first page and reports clicks", async () => {
     const { onClick } = setup([listMock(1, ["1", "2"], 2)], vi.fn(), "2");
     expect(screen.getByText("Loading...")).toBeInTheDocument();

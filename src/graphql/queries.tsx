@@ -96,7 +96,7 @@ export interface GetCharactersVariables {
 
 // GET_CHARACTER_DETAILS query response and variables
 export interface GetCharacterDetailsData {
-  character: CharacterDetailItem;
+  character: CharacterDetailItem | null;
 }
 
 export interface GetCharacterDetailsVariables {

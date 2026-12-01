@@ -12,10 +12,6 @@ const renderApp = () =>
   );
 
 describe("App", () => {
-  beforeEach(() => {
-    vi.spyOn(console, "log").mockImplementation(() => {});
-  });
-
   it("toggles the theme and persists it", async () => {
     renderApp();
     const toggle = screen.getByRole("button", { name: "Toggle theme" });
