@@ -7,6 +7,12 @@
 - Before this run: `npm run lint` clean, `npm run build` passes (388 kB JS, 118 kB gzip). No tests, no CI, no typecheck script.
 - README claims checked against code: "CSS Modules" is wrong (plain `.css` files imported globally in `src/App.tsx`); "NPM" correct; "SF Pro Display" is not loaded anywhere in `src` or `index.html` (to verify in the docs PR); the preview image path exists. Dead code noted for the hygiene PR: `console.log` calls in `CharacterCard`, commented-out code in `main.tsx` and `utils`.
 
+## 2026-12-02 Finish run
+
+- PR #6 (demo GIF, screenshots, `demo:gif`) reviewed twice: round 1 requested changes (README URLs, lockfile name), round 2 approved. Merged as 9ab75f3.
+- Gate at merge: typecheck, lint, format:check, 20 tests, build, e2e green locally.
+- Dependabot PRs #5, #7 to #11 left open: they include major upgrades (ESLint 10, Apollo Client 4) that need an explicit task.
+
 ## Branch ledger
 
 | Branch               | Task                                                                        | PR  |
