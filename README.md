@@ -2,9 +2,14 @@
 
 A responsive Rick and Morty character registry built with React, TypeScript and Apollo Client against the public Rick and Morty GraphQL API.
 
-> Privacy note: this is a private repository. The screenshot below shows the running app.
+> Privacy note: this is a private repository. The media below was captured from the production build with every network call mocked.
 
-![Screenshot of the registry in dark-header layout: a scrollable character list on the left with Rick Sanchez selected, and on the right his portrait, general information, origin and location, and the first five episodes.](src/assets/screen.png)
+![Demo: the character list scrolls to the end of the second page, Morty Smith opens in the detail panel, the theme switches to dark, then Summer Smith opens.](docs/media/demo.gif)
+
+![Screenshot in light theme: Morty Smith selected in the character list, with portrait, general information, origin and location, and episodes in the detail panel.](docs/media/screenshot-light.png)
+![Screenshot in dark theme: the same view with the dark palette.](docs/media/screenshot-dark.png)
+
+Repo: https://github.com/juanescobarsv/rick-and-morty-registry. Live: https://graph-ql-challenge.vercel.app. Regenerate the media with `npm run demo:gif`.
 
 ## At a glance
 

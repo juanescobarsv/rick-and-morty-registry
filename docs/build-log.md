@@ -9,11 +9,12 @@
 
 ## Branch ledger
 
-| Branch               | Task                                                               | PR  |
-| -------------------- | ------------------------------------------------------------------ | --- |
-| polish/tests-ci      | Vitest, Testing Library, Apollo MockedProvider, Playwright e2e, CI | #2  |
-| polish/types-hygiene | strict flags, a11y, dead code                                      | #3  |
-| polish/docs          | README, LICENSE, SECURITY, dependabot, llms.txt, CLAUDE.md         | #4  |
+| Branch               | Task                                                                        | PR  |
+| -------------------- | --------------------------------------------------------------------------- | --- |
+| polish/tests-ci      | Vitest, Testing Library, Apollo MockedProvider, Playwright e2e, CI          | #2  |
+| polish/types-hygiene | strict flags, a11y, dead code                                               | #3  |
+| polish/docs          | README, LICENSE, SECURITY, dependabot, llms.txt, CLAUDE.md                  | #4  |
+| polish/demo-gif      | demo GIF (6.3 s, 0.04 MB), 2 screenshots, `npm run demo:gif`, repo metadata | #6  |
 
 ## Decisions
 
