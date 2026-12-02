@@ -1,4 +1,4 @@
-# React GraphQL Challenge: 🐦‍⬛🧪 Rick and Morty Registry
+# Rick and Morty Registry
 
 A responsive Rick and Morty character registry built with React, TypeScript and Apollo Client against the public Rick and Morty GraphQL API.
 
