@@ -26,6 +26,10 @@ Repo: https://github.com/juanescobarsv/rick-and-morty-registry. Live: https://gr
 
 [Features](#features) · [Architecture](#architecture) · [Key decisions](#key-decisions-why-x-over-y) · [Quality](#quality) · [Run locally](#run-locally-in-under-5-minutes) · [Trade-offs](#trade-offs-and-what-i-would-do-next) · [Author](#author)
 
+## Origin
+
+I built this by hand as the GraphQL challenge of Ravn's React training program. Claude Code later polished it: tests, accessibility and type fixes, documentation and the demo capture (see [Built with agents](#built-with-agents)). The original commit history is kept, so the by-hand version is visible in the log.
+
 ## Features
 
 - Infinite scroll: the next page is requested when the sidebar is within 100 px of the bottom.
