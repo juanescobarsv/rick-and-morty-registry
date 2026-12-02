@@ -2,7 +2,7 @@
 
 A responsive Rick and Morty character registry built with React, TypeScript and Apollo Client against the public Rick and Morty GraphQL API.
 
-> Privacy note: this is a private repository. The media below was captured from the production build with every network call mocked.
+> The media below was captured from the production build with every network call mocked.
 
 ![Demo: the character list scrolls to the end of the second page, Morty Smith opens in the detail panel, the theme switches to dark, then Summer Smith opens.](docs/media/demo.gif)
 
