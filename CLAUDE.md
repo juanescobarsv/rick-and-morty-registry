@@ -1,7 +1,7 @@
 # Project rules
 
 TypeScript strict, npm, tests with every change, conventional commits, one PR per task.
-PRIVACY: this repo is PRIVATE and must stay private. Never run `gh repo edit --visibility public`, never publish anything externally. Never commit secrets.
+Public repository and public demo. Never commit secrets, personal e-mail addresses or private data; the demo deployment stays read-only (PUBLIC_DEMO) where applicable.
 Definition of done: typecheck, lint, format:check, tests, build, e2e on touched flows, reviewer approved, docs updated, build-log entry.
 Keep the original design (ADR-001). No major-version upgrades without an explicit task.
 Log phases in docs/build-log.md; record decisions in docs/decisions.md (ADR, 3-6 lines).

@@ -9,7 +9,7 @@ A responsive Rick and Morty character registry built with React, TypeScript and 
 ![Screenshot in light theme: Morty Smith selected in the character list, with portrait, general information, origin and location, and episodes in the detail panel.](docs/media/screenshot-light.png)
 ![Screenshot in dark theme: the same view with the dark palette.](docs/media/screenshot-dark.png)
 
-Repo: https://github.com/juanescobarsv/rick-and-morty-registry. Live: https://graph-ql-challenge.vercel.app. Regenerate the media with `npm run demo:gif`.
+Public repository: https://github.com/juanescobarsv/rick-and-morty-registry. Live demo (public): https://graph-ql-challenge.vercel.app. Regenerate the media with `npm run demo:gif`.
 
 ## At a glance
 
@@ -105,4 +105,13 @@ The written trail of every merged pull request is in [docs/pr-history.md](docs/p
 
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
-- Other projects: pr-review-copilot (AI pull request review assistant), churn-radar (customer churn analytics), teamboard-saas (multi-tenant team board), all at https://github.com/juanescobarSV
+- Other projects (all public):
+  - https://github.com/juanescobarsv/agent-orchestrator
+  - https://github.com/juanescobarsv/pr-review-copilot
+  - https://github.com/juanescobarsv/churn-radar
+  - https://github.com/juanescobarsv/field-copilot-mobile
+  - https://github.com/juanescobarsv/mcp-gateway
+  - https://github.com/juanescobarsv/teamboard-saas
+  - https://github.com/juanescobarsv/storefront-fake-checkout
+  - https://github.com/juanescobarsv/validated-todo-list
+  - https://github.com/juanescobarsv/kanban-graphql-board
