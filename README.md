@@ -95,6 +95,10 @@ There is no zero-config demo script and no walkthrough recording yet.
 - Selected state and focus ring rely on the existing CSS and browser defaults.
 - GraphQL types are hand-written and verified by tests, not generated.
 
+## Pull request history
+
+The written trail of every merged pull request is in [docs/pr-history.md](docs/pr-history.md).
+
 ## Author
 
 **Juan Escobar**
