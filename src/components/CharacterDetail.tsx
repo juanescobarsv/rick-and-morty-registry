@@ -53,6 +53,9 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({ characterId }) => {
         src={character.image}
         alt={character.name}
         className="detail-image"
+        width={200}
+        height={200}
+        decoding="async"
       />
 
       <div className="detail-section">

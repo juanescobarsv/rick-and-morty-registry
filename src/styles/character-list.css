@@ -12,7 +12,7 @@
   transition: background-color 0.2s ease;
 }
 
-.character-card h3 {
+.character-card h2 {
   font-size: 17px;
   color: var(--text-primary);
   margin-bottom: 5px;

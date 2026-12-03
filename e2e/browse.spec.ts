@@ -83,7 +83,9 @@ test("browse, paginate, open a character and switch theme against a mocked API",
 
   await page.getByText("Character 2", { exact: true }).click();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Character 2" }),
+    page
+      .locator("main")
+      .getByRole("heading", { level: 2, name: "Character 2" }),
   ).toBeVisible();
   await expect(page.getByText("S01E01: Pilot")).toBeVisible();
 

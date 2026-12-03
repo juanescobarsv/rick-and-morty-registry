@@ -27,7 +27,7 @@ const CharacterCard: React.FC<CharacterCardProps> = ({
       }}
     >
       <div>
-        <h3 className="character-card-name">{character.name}</h3>
+        <h2 className="character-card-name">{character.name}</h2>
         <p className="character-card-species">{character.species}</p>
       </div>
       <span className="character-card-arrow">&gt;</span>

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MockedProvider } from "@apollo/client/testing";
 import App from "./App";
@@ -37,7 +37,10 @@ describe("App", () => {
     ).toBeInTheDocument();
     await userEvent.click(await screen.findByText("Name 1"));
     expect(
-      await screen.findByRole("heading", { level: 2, name: "Rick Sanchez" }),
+      await within(screen.getByRole("main")).findByRole("heading", {
+        level: 2,
+        name: "Rick Sanchez",
+      }),
     ).toBeInTheDocument();
   });
 });
