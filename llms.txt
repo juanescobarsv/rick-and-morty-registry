@@ -1,5 +1,6 @@
 # Rick and Morty Character Registry
 > React 19 + TypeScript + Apollo Client 3 single-page app: infinite-scroll character list and detail panel over the public Rick and Morty GraphQL API.
+Portfolio with all projects: https://juanescobar.vercel.app
 - Repo: https://github.com/juanescobarsv/rick-and-morty-registry. Live: https://graph-ql-challenge.vercel.app
 
 - Stack: React 19, TypeScript strict, Vite 6, Apollo Client 3.13, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, npm.
