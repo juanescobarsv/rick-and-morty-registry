@@ -6,6 +6,8 @@ A responsive Rick and Morty character registry built with React, TypeScript and 
 
 ![Demo: the character list scrolls to the end of the second page, Morty Smith opens in the detail panel, the theme switches to dark, then Summer Smith opens.](docs/media/demo.gif)
 
+> **Portfolio:** this is one of ten projects. Case studies, architecture diagrams and proof for all of them: https://juanescobar.vercel.app
+
 ![Screenshot in light theme: Morty Smith selected in the character list, with portrait, general information, origin and location, and episodes in the detail panel.](docs/media/screenshot-light.png)
 ![Screenshot in dark theme: the same view with the dark palette.](docs/media/screenshot-dark.png)
 
@@ -103,6 +105,7 @@ The written trail of every merged pull request is in [docs/pr-history.md](docs/p
 
 **Juan Escobar**
 
+- Portfolio: https://juanescobar.vercel.app
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
 - Other projects (all public):
