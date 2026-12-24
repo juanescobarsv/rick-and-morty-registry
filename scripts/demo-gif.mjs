@@ -144,7 +144,10 @@ await settle();
 await snap(900);
 await page.locator(".sidebar").evaluate((el) => el.scrollTo({ top: 0 }));
 await page.getByText("Morty Smith", { exact: true }).click();
-await page.getByRole("heading", { level: 2, name: "Morty Smith" }).waitFor();
+await page
+  .getByRole("main")
+  .getByRole("heading", { level: 2, name: "Morty Smith" })
+  .waitFor();
 await settle();
 await snap(1200);
 const light = await page.screenshot();
@@ -153,7 +156,10 @@ await settle();
 await snap(1200);
 const dark = await page.screenshot();
 await page.getByText("Summer Smith", { exact: true }).click();
-await page.getByRole("heading", { level: 2, name: "Summer Smith" }).waitFor();
+await page
+  .getByRole("main")
+  .getByRole("heading", { level: 2, name: "Summer Smith" })
+  .waitFor();
 await settle();
 await snap(1500);
 

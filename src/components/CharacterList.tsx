@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@apollo/client";
 import type {
   GetCharactersData,
@@ -30,58 +30,58 @@ const CharacterList: React.FC<CharacterListProps> = ({
   });
 
   const [hasMore, setHasMore] = useState<boolean>(true);
+  const [loadMoreFailed, setLoadMoreFailed] = useState(false);
+  const isFetchingMore = useRef(false);
+
+  const nextPage = data?.characters.info.next;
+
+  const loadMore = useCallback(async () => {
+    if (!nextPage || isFetchingMore.current) return;
+    isFetchingMore.current = true;
+    setLoadMoreFailed(false);
+    try {
+      await fetchMore({
+        variables: { page: nextPage },
+        updateQuery: (prev, { fetchMoreResult }) => {
+          if (!fetchMoreResult) return prev;
+          return {
+            characters: {
+              ...fetchMoreResult.characters,
+              results: [
+                ...prev.characters.results,
+                ...fetchMoreResult.characters.results,
+              ],
+            },
+          };
+        },
+      });
+    } catch {
+      setLoadMoreFailed(true);
+    } finally {
+      isFetchingMore.current = false;
+    }
+  }, [fetchMore, nextPage]);
 
   useEffect(() => {
     if (loading || !data) return;
-    if (!data.characters.info.next && hasMore) {
+    if (!nextPage) {
       setHasMore(false);
       return;
     }
+    // After a failure only the Retry button asks again, not every scroll event.
+    if (loadMoreFailed) return;
+
+    const container = scrollContainerRef.current;
+    if (!container) return;
 
     const handleScroll = () => {
-      if (scrollContainerRef.current) {
-        const { scrollTop, scrollHeight, clientHeight } =
-          scrollContainerRef.current;
-        if (
-          scrollTop + clientHeight >= scrollHeight - 100 &&
-          data.characters.info.next
-        ) {
-          if (loading) return;
-
-          fetchMore({
-            variables: {
-              page: data.characters.info.next,
-            },
-            updateQuery: (prev, { fetchMoreResult }) => {
-              if (!fetchMoreResult) return prev;
-              return {
-                characters: {
-                  ...fetchMoreResult.characters,
-                  results: [
-                    ...prev.characters.results,
-                    ...fetchMoreResult.characters.results,
-                  ],
-                },
-              };
-            },
-          }).catch((err) =>
-            console.error("Error fetching more characters:", err),
-          );
-        }
-      }
+      const { scrollTop, scrollHeight, clientHeight } = container;
+      if (scrollTop + clientHeight >= scrollHeight - 100) void loadMore();
     };
 
-    const currentScrollContainerRef = scrollContainerRef.current;
-    if (currentScrollContainerRef) {
-      currentScrollContainerRef.addEventListener("scroll", handleScroll);
-    }
-
-    return () => {
-      if (currentScrollContainerRef) {
-        currentScrollContainerRef.removeEventListener("scroll", handleScroll);
-      }
-    };
-  }, [loading, data, fetchMore, hasMore, scrollContainerRef]);
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [loading, data, nextPage, loadMoreFailed, loadMore, scrollContainerRef]);
 
   if (error) return <ErrorMessage message={`Error: ${error.message}`} />;
 
@@ -103,6 +103,14 @@ const CharacterList: React.FC<CharacterListProps> = ({
       )}
 
       {loading && data && hasMore && <LoadingSpinner />}
+      {loadMoreFailed && !loading && (
+        <div className="load-more-error" role="alert">
+          <p>Could not load more characters.</p>
+          <button type="button" onClick={() => void loadMore()}>
+            Retry
+          </button>
+        </div>
+      )}
       {!hasMore && data && (
         <p style={{ textAlign: "center", padding: "20px", color: "#666" }}>
           You've reached the end of the list!

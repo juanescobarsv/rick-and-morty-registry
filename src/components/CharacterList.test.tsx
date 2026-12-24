@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MockedProvider } from "@apollo/client/testing";
 import CharacterList from "./CharacterList";
@@ -59,6 +59,41 @@ describe("CharacterList", () => {
     expect(
       await screen.findByText("You've reached the end of the list!"),
     ).toBeInTheDocument();
+  });
+
+  it("requests a page once when several scroll events arrive before it loads", async () => {
+    const page2 = vi.fn(() => listMock(2, ["3"], null).result);
+    const mock = { ...listMock(2, ["3"], null), result: page2 };
+    setup([listMock(1, ["1", "2"], 2), mock, mock, mock]);
+    await screen.findByText("Name 1");
+    const el = screen.getByTestId("scroller");
+    act(() => {
+      for (let i = 0; i < 3; i++) scrollToBottom(el);
+    });
+    expect(await screen.findByText("Name 3")).toBeInTheDocument();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(page2).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByText("Name 3")).toHaveLength(1);
+  });
+
+  it("keeps the list and offers a retry when the next page fails", async () => {
+    setup([
+      listMock(1, ["1", "2"], 2),
+      {
+        request: { query: GET_CHARACTERS, variables: { page: 2 } },
+        error: new Error("offline"),
+      },
+      listMock(2, ["3"], null),
+    ]);
+    await screen.findByText("Name 1");
+    scrollToBottom(screen.getByTestId("scroller"));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not load more characters.",
+    );
+    expect(screen.getByText("Name 1")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByText("Name 3")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("does not fetch more when far from the bottom", async () => {
