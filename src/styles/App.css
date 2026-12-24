@@ -70,15 +70,19 @@ h1 {
     flex-direction: column;
   }
   .sidebar {
-    flex: none;
+    flex: 1;
     width: 100%;
-    height: 30vh;
     border-right: none;
-    border-bottom: 1px solid var(--border-color);
   }
   .main-content {
-    flex: none;
     width: 100%;
-    height: 70vh;
+  }
+  /* The list fills the screen until there is a character to show. */
+  .content-area:not(.has-selection) .main-content {
+    display: none;
+  }
+  .content-area.has-selection .sidebar {
+    flex: 0 0 40%;
+    border-bottom: 1px solid var(--border-color);
   }
 }

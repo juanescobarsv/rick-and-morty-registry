@@ -27,11 +27,28 @@
 
 .character-card-arrow {
   font-size: 20px;
-  color: var(--header-bg);
+  color: var(--text-secondary);
   margin-left: 10px;
 }
 
 .character-card.selected {
   background-color: var(--card-selected-bg);
   border-left: 5px solid var(--header-bg);
+}
+
+.load-more-error {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.load-more-error button {
+  margin-top: 10px;
+  padding: 8px 20px;
+  font: inherit;
+  color: var(--header-text);
+  background-color: var(--header-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
 }

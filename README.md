@@ -1,5 +1,7 @@
 # Rick and Morty Registry
 
+[![CI](https://github.com/juanescobarsv/rick-and-morty-registry/actions/workflows/ci.yml/badge.svg?branch=development)](https://github.com/juanescobarsv/rick-and-morty-registry/actions/workflows/ci.yml)
+
 A responsive Rick and Morty character registry built with React, TypeScript and Apollo Client against the public Rick and Morty GraphQL API.
 
 > The media below was captured from the production build with every network call mocked.
@@ -19,8 +21,8 @@ Public repository: https://github.com/juanescobarsv/rick-and-morty-registry. Liv
 - **Problem it solves:** shows how to consume a paginated GraphQL API with Apollo Client, including loading, empty and error states.
 - **Key capabilities:** infinite scroll pagination with `fetchMore`, character detail (status, species, gender, origin, location, first 5 episodes), persisted light/dark theme, keyboard-operable list.
 - **Tech stack:** React 19, TypeScript (strict), Vite 6, Apollo Client 3.13, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured, 2026-12-01):** 20 unit/component tests pass; coverage 95.8% statements, 90.8% branches, 98.4% lines (floor 80%); 1 Playwright e2e flow with the API fully mocked; production build 388 kB JS (118 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
-- **Status and version:** 0.0.0 (package version unchanged), polish pass 2026-12-01.
+- **Results (measured, 2026-12-24):** 22 unit/component tests pass; coverage 97.6% statements, 95.5% branches, 100% lines (floor 80%); 2 Playwright e2e flows with the API fully mocked; production build 425 kB JS (129 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
+- **Status and version:** 0.1.0, 2026-12-02.
 - **Data:** real, from the public Rick and Morty API at runtime; tests use mocked data only.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
 
@@ -36,7 +38,8 @@ I built this by hand as the GraphQL challenge of Ravn's React training program. 
 
 - Infinite scroll: the next page is requested when the sidebar is within 100 px of the bottom.
 - Detail panel with status, species, gender, origin, last known location and up to 5 episodes.
-- Loading, empty, not-found and error states.
+- Loading, empty, not-found and error states, including a Retry button when a next page fails to load.
+- On small screens the list fills the page until a character is opened.
 - Light/dark theme saved in `localStorage`.
 - Cards can be focused and activated with Enter or Space.
 
@@ -58,18 +61,18 @@ flowchart LR
 
 ## Tech stack
 
-- App: React 19.1, TypeScript 5.8 (strict, `noUncheckedIndexedAccess`), Vite 6.4, Apollo Client 3.13, GraphQL 16.
+- App: React 19.3, TypeScript 5.8 (strict, `noUncheckedIndexedAccess`), Vite 6.4, Apollo Client 3.13, GraphQL 16.
 - Styling: plain `.css` files in `src/styles` (not CSS Modules); system font stack.
 - Quality: Vitest, Testing Library, Playwright, ESLint 9, Prettier 3.
 
 ## Quality
 
-| Metric                     | Value (from real runs, 2026-12-01)                                                                                                           |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tests / coverage           | 20 tests; 95.8% statements, 90.8% branches, 95% functions, 98.4% lines                                                                       |
-| E2E                        | 1 flow (browse, paginate, open, theme persistence), zero unmocked network calls                                                              |
-| CI                         | `.github/workflows/ci.yml` (lint, format, typecheck, coverage, build, e2e); not yet run because GitHub Actions is unavailable on the account |
-| Lighthouse / accessibility | not measured                                                                                                                                 |
+| Metric                     | Value (from real runs, 2026-12-24)                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Tests / coverage           | 22 tests; 97.6% statements, 95.5% branches, 100% functions, 100% lines                                                          |
+| E2E                        | 2 flows (browse, paginate, open, theme persistence; phone layout); any request that is neither local nor mocked fails the test  |
+| CI                         | `.github/workflows/ci.yml` (lint, format, typecheck, coverage, build, e2e) runs on every pull request and push to `development` |
+| Lighthouse / accessibility | mobile accessibility 100, SEO 100 (local, 2026-12-03)                                                                           |
 
 ## Built with agents
 
@@ -78,7 +81,8 @@ This polish pass was produced by an unattended agent run; two reviewer agents re
 ## Run locally in under 5 minutes
 
 ```bash
-git clone <this repo> && cd rick-and-morty-registry
+git clone https://github.com/juanescobarsv/rick-and-morty-registry.git
+cd rick-and-morty-registry
 npm ci
 npm run dev          # http://localhost:5173
 npm run lint && npm run typecheck && npm run format:check
@@ -86,8 +90,6 @@ npm run test:coverage
 npx playwright install chromium   # first time only
 npm run e2e                       # builds, previews and tests with a mocked API
 ```
-
-There is no zero-config demo script and no walkthrough recording yet.
 
 ## Trade-offs and what I would do next
 

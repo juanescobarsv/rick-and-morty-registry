@@ -54,7 +54,9 @@ function App() {
         </button>
       </header>
 
-      <div className="content-area">
+      <div
+        className={`content-area ${selectedCharacterId ? "has-selection" : ""}`}
+      >
         <aside className="sidebar" ref={sidebarRef}>
           <CharacterList
             onCharacterClick={handleCharacterClick}

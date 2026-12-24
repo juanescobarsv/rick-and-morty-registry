@@ -3,7 +3,7 @@
 ## 2026-12-01 Baseline (polish run, no PR)
 
 - Stack from the lockfile: React 19.1.0, @apollo/client 3.13.8, graphql 16.11.0, Vite 6.4.6, TypeScript 5.8.3, ESLint 9.27.0. Package manager: npm.
-- `npm ci` failed: the registry's curation policy blocks the locked vite 6.3.5, postcss 8.5.3, rollup 4.41.1 and flatted 3.3.3 (critical CVEs). Fixed with `npm update vite postcss rollup flatted` (in-range patch/minor bumps; vite now 6.4.6). No major upgrades.
+- `npm ci` failed: a package curation policy on the build machine blocks the locked vite 6.3.5, postcss 8.5.3, rollup 4.41.1 and flatted 3.3.3 (critical CVEs). Fixed with `npm update vite postcss rollup flatted` (in-range patch/minor bumps; vite now 6.4.6). No major upgrades.
 - Before this run: `npm run lint` clean, `npm run build` passes (388 kB JS, 118 kB gzip). No tests, no CI, no typecheck script.
 - README claims checked against code: "CSS Modules" is wrong (plain `.css` files imported globally in `src/App.tsx`); "NPM" correct; "SF Pro Display" is not loaded anywhere in `src` or `index.html` (to verify in the docs PR); the preview image path exists. Dead code noted for the hygiene PR: `console.log` calls in `CharacterCard`, commented-out code in `main.tsx` and `utils`.
 
@@ -20,8 +20,20 @@
 | polish/tests-ci      | Vitest, Testing Library, Apollo MockedProvider, Playwright e2e, CI                   | #2  |
 | polish/types-hygiene | strict flags, a11y, dead code                                                        | #3  |
 | polish/docs          | README, LICENSE, SECURITY, dependabot, llms.txt, CLAUDE.md                           | #4  |
-| polish/demo-gif      | demo GIF (6.3 s, 0.04 MB), 2 screenshots, `npm run demo:gif`, repo metadata          | #6  |
-| fix/a11y-perf        | Lighthouse a11y 93 to 100, SEO 90 to 100 (contrast, heading order, meta description) | PR  |
+| polish/demo-gif      | demo GIF (6.3 s, 0.04 MB), 2 screenshots, `npm run demo:gif`                         | #6  |
+| fix/a11y-perf        | Lighthouse a11y 93 to 100, SEO 90 to 100 (contrast, heading order, meta description) | #13 |
+
+## 2026-12-24 Audit fixes
+
+- A failed next-page load was silent. It now shows a message with a Retry button.
+- Several scroll events in one tick appended the same page more than once. A page is now requested once at a time.
+- On small screens the list had about three visible rows. It now fills the page until a character is opened, then takes 40%.
+- Defined colours for the episode list and the card arrow, which used missing or near-invisible variables.
+- The e2e tests now intercept every request, not only the GraphQL URL, and fail on anything unmocked.
+- Bundle: 388 kB (118 kB gzip) on 2026-12-01, 425 kB (129 kB gzip) now, after dependency updates.
+- In-range dependency updates: `npm audit` went from 11 advisories to 0.
+- `npm run demo:gif` failed since the heading change in #13; fixed, and the media were captured again.
+- package.json version set to 0.1.0 to match the tag. Internal agent protocol files removed.
 
 ## Decisions
 

@@ -1,17 +1,22 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-// The app must never hit the live API: every GraphQL request is fulfilled here.
+// The app must never leave localhost: GraphQL is fulfilled here, anything else is recorded and aborted.
 const character = (id: number) => ({
   id: String(id),
   name: `Character ${id}`,
   species: "Human",
 });
 
-test("browse, paginate, open a character and switch theme against a mocked API", async ({
-  page,
-}) => {
-  let liveCalls = 0;
-  await page.route("**/rickandmortyapi.com/graphql", async (route) => {
+async function mockApi(page: Page, baseURL: string | undefined) {
+  const unmocked: string[] = [];
+  await page.route("**/*", async (route) => {
+    const url = route.request().url();
+    if (new URL(url).origin === new URL(baseURL!).origin)
+      return route.continue();
+    if (url !== "https://rickandmortyapi.com/graphql") {
+      unmocked.push(url);
+      return route.abort();
+    }
     const { operationName, variables } = route.request().postDataJSON();
     if (operationName === "GetCharacters") {
       const first = variables.page === 1;
@@ -66,9 +71,17 @@ test("browse, paginate, open a character and switch theme against a mocked API",
         },
       });
     }
-    liveCalls++;
+    unmocked.push(`${url} ${operationName}`);
     return route.abort();
   });
+  return unmocked;
+}
+
+test("browse, paginate, open a character and switch theme against a mocked API", async ({
+  page,
+  baseURL,
+}) => {
+  const unmocked = await mockApi(page, baseURL);
 
   await page.goto("/");
   await expect(page.getByText("Character 1", { exact: true })).toBeVisible();
@@ -94,5 +107,27 @@ test("browse, paginate, open a character and switch theme against a mocked API",
   await page.reload();
   await expect(page.locator("body")).toHaveClass("dark-mode");
 
-  expect(liveCalls).toBe(0);
+  expect(unmocked).toEqual([]);
+});
+
+test("on a phone the list fills the screen until a character is opened", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const unmocked = await mockApi(page, baseURL);
+  await page.goto("/");
+  await expect(page.getByText("Character 1", { exact: true })).toBeVisible();
+  const listHeight = async () =>
+    (await page.locator(".sidebar").boundingBox())!.height;
+  expect(await listHeight()).toBeGreaterThan(700);
+
+  await page.getByText("Character 2", { exact: true }).click();
+  await expect(
+    page
+      .locator("main")
+      .getByRole("heading", { level: 2, name: "Character 2" }),
+  ).toBeInViewport();
+  expect(await listHeight()).toBeGreaterThan(250);
+  expect(unmocked).toEqual([]);
 });

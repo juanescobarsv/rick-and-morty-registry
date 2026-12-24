@@ -77,7 +77,7 @@
   padding: 8px 12px;
   margin-bottom: 5px;
   border-radius: 4px;
-  border: 1px solid var(--white);
-  color: var(--gray);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
   font-size: 16px;
 }
