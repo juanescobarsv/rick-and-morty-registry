@@ -39,6 +39,14 @@
 
 - The detail panel kept the scroll position of the previous character, so the next name could be cut off. Each character now opens from the top. A new e2e test covers it and failed before the fix (3 e2e flows, 22 unit tests).
 
+## 2026-12-24 Accessibility fixes
+
+- Choosing a character with the keyboard left focus on the card, 18 or more Tab stops from the details. Focus now moves to the character's name once it has loaded, unless the user has moved on; "Back to the list", visible only on focus, returns to the card.
+- The details panel can take focus, so it scrolls by keyboard in every browser, and has a name.
+- `<main>` now holds the list and the details. Before, it held only the details, which phones hide until a character is chosen.
+- Contrast: species on the selected card (dark), the loading text (1.1:1 in the light theme), the end-of-list message (dark) and the error messages.
+- New `e2e/a11y.spec.ts`: axe on five states in both themes at two widths, and keyboard walkthroughs. Six of its seven tests failed before the fixes; the seventh guards against stealing focus. Tests: 22 unit, 10 e2e. Not tested: screen readers, Safari and Firefox.
+
 ## Decisions
 
 See docs/decisions.md (ADR-001 keep design, ADR-002 keep npm, ADR-003 test mocking).

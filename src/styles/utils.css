@@ -5,7 +5,7 @@
   justify-content: center;
   align-items: center;
   height: 100%;
-  color: var(--header-text);
+  color: var(--text-secondary);
   margin: 30px;
 }
 

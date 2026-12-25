@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useQuery } from "@apollo/client";
 import type {
   CharacterDetailItem,
@@ -11,9 +11,14 @@ import ErrorMessage from "../utils/ErrorMessage";
 
 interface CharacterDetailProps {
   characterId: string | null;
+  /** The card that opened these details. */
+  openerRef?: React.RefObject<HTMLElement | null>;
 }
 
-const CharacterDetail: React.FC<CharacterDetailProps> = ({ characterId }) => {
+const CharacterDetail: React.FC<CharacterDetailProps> = ({
+  characterId,
+  openerRef,
+}) => {
   const { loading, error, data } = useQuery<
     GetCharacterDetailsData,
     GetCharacterDetailsVariables
@@ -21,6 +26,14 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({ characterId }) => {
     variables: { id: characterId || "" },
     skip: !characterId,
   });
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const loadedId = data?.character?.id;
+  useEffect(() => {
+    // Leave focus alone if the user moved on while the details were loading.
+    if (loadedId && openerRef?.current === document.activeElement)
+      headingRef.current?.focus({ preventScroll: true });
+  }, [loadedId, openerRef]);
 
   if (!characterId) {
     return (
@@ -47,7 +60,16 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({ characterId }) => {
 
   return (
     <div className="character-detail-container">
-      <h2 className="detail-name">{character.name}</h2>
+      <h2 className="detail-name" ref={headingRef} tabIndex={-1}>
+        {character.name}
+      </h2>
+      <button
+        type="button"
+        className="back-to-list"
+        onClick={() => openerRef?.current?.focus()}
+      >
+        Back to the list
+      </button>
 
       <img
         src={character.image}
