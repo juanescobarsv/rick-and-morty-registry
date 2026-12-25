@@ -20,7 +20,7 @@ Public repository: https://github.com/juanescobarsv/rick-and-morty-registry. Liv
 - **What it is:** a single-page character browser with an infinite-scrolling list and a detail panel.
 - **Problem it solves:** shows how to consume a paginated GraphQL API with Apollo Client, including loading, empty and error states.
 - **Key capabilities:** infinite scroll pagination with `fetchMore`, character detail (status, species, gender, origin, location, first 5 episodes), persisted light/dark theme, keyboard-operable list.
-- **Tech stack:** React 19, TypeScript (strict), Vite 6, Apollo Client 3.13, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
+- **Tech stack:** React 19, TypeScript (strict), Vite 6, Apollo Client 3.14, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
 - **Results (measured, 2026-12-24):** 22 unit/component tests pass; coverage 97.6% statements, 95.5% branches, 100% lines (floor 80%); 3 Playwright e2e flows with the API fully mocked; production build 425 kB JS (129 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
 - **Status and version:** 0.1.0, 2026-12-02.
 - **Data:** real, from the public Rick and Morty API at runtime; tests use mocked data only.
@@ -61,7 +61,7 @@ flowchart LR
 
 ## Tech stack
 
-- App: React 19.3, TypeScript 5.8 (strict, `noUncheckedIndexedAccess`), Vite 6.4, Apollo Client 3.13, GraphQL 16.
+- App: React 19.3, TypeScript 5.9 (strict, `noUncheckedIndexedAccess`), Vite 6.4, Apollo Client 3.14, GraphQL 16.
 - Styling: plain `.css` files in `src/styles` (not CSS Modules); system font stack.
 - Quality: Vitest, Testing Library, Playwright, ESLint 9, Prettier 3.
 
