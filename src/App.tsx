@@ -65,7 +65,8 @@ function App() {
           />
         </aside>
 
-        <main className="main-content">
+        {/* The key gives each character a new panel, so it opens scrolled to the top. */}
+        <main className="main-content" key={selectedCharacterId}>
           <CharacterDetail characterId={selectedCharacterId} />
         </main>
       </div>

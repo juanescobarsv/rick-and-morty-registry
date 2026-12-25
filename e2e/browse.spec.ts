@@ -50,8 +50,7 @@ async function mockApi(page: Page, baseURL: string | undefined) {
           data: {
             character: {
               __typename: "Character",
-              ...character(2),
-              name: "Character 2",
+              ...character(Number(variables.id)),
               status: "Alive",
               gender: "Male",
               origin: { __typename: "Location", name: "Earth" },
@@ -130,4 +129,32 @@ test("on a phone the list fills the screen until a character is opened", async (
   ).toBeInViewport();
   expect(await listHeight()).toBeGreaterThan(250);
   expect(unmocked).toEqual([]);
+});
+
+test("a newly opened character shows its details from the top", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockApi(page, baseURL);
+  await page.goto("/");
+  const panel = page.locator("main");
+  const open = async (name: string) => {
+    await page.locator(".sidebar").getByText(name, { exact: true }).click();
+    await expect(
+      panel.getByRole("heading", { level: 2, name, exact: true }),
+    ).toBeAttached();
+  };
+  const scrollTop = () => panel.evaluate((el) => el.scrollTop);
+  // Load both first: a cached character replaces the old one without a loading state.
+  await open("Character 3");
+  await open("Character 2");
+  await panel.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  expect(await scrollTop()).toBeGreaterThan(20);
+
+  await open("Character 3");
+  expect(await scrollTop()).toBe(0);
+  await expect(
+    panel.getByRole("heading", { level: 2, name: "Character 3" }),
+  ).toBeInViewport({ ratio: 1 });
 });
