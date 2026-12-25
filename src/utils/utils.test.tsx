@@ -3,7 +3,7 @@ import ErrorMessage from "./ErrorMessage";
 import LoadingSpinner from "./Loading.Spinner";
 
 it("ErrorMessage renders the given message", () => {
-  render(<ErrorMessage message="Error: x" />);
+  render(<ErrorMessage message="Error: x" onRetry={() => {}} />);
   expect(screen.getByText("Error: x")).toBeInTheDocument();
 });
 

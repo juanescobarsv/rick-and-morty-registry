@@ -83,3 +83,34 @@ test("a newly opened character shows its details from the top", async ({
     panel.getByRole("heading", { level: 2, name: "Character 3" }),
   ).toBeInViewport({ ratio: 1 });
 });
+
+test("a window taller than the first page still loads the whole list", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 4000 });
+  await mockApi(page, baseURL);
+  await page.goto("/");
+  await expect(page.getByText("Character 32", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("You've reached the end of the list!"),
+  ).toBeVisible();
+});
+
+test("the page works when the browser blocks storage", async ({
+  page,
+  baseURL,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("Access is denied", "SecurityError");
+      },
+    });
+  });
+  await mockApi(page, baseURL);
+  await page.goto("/");
+  await expect(page.getByText("Character 1", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Toggle theme" }).click();
+  await expect(page.locator("body")).toHaveClass("dark-mode");
+});

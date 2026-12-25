@@ -42,7 +42,8 @@
   color: var(--text-primary);
 }
 
-.load-more-error button {
+.load-more-error button,
+.error-message button {
   margin-top: 10px;
   padding: 8px 20px;
   font: inherit;

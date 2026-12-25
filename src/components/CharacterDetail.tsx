@@ -19,12 +19,13 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({
   characterId,
   openerRef,
 }) => {
-  const { loading, error, data } = useQuery<
+  const { loading, error, data, refetch } = useQuery<
     GetCharacterDetailsData,
     GetCharacterDetailsVariables
   >(GET_CHARACTER_DETAILS, {
     variables: { id: characterId || "" },
     skip: !characterId,
+    notifyOnNetworkStatusChange: true,
   });
 
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -44,7 +45,18 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({
   }
 
   if (loading) return <LoadingSpinner />;
-  if (error) return <ErrorMessage message={`Error: ${error.message}`} />;
+  if (error)
+    return (
+      <ErrorMessage
+        message={`Error: ${error.message}`}
+        onRetry={() => {
+          // The button goes away; from the card, focus moves on to the details.
+          openerRef?.current?.focus();
+          // A second failure is shown through `error`.
+          void refetch().catch(() => {});
+        }}
+      />
+    );
 
   const character: CharacterDetailItem | null | undefined = data?.character;
 

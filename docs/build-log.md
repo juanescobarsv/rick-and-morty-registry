@@ -47,6 +47,14 @@
 - Contrast: species on the selected card (dark), the loading text (1.1:1 in the light theme), the end-of-list message (dark) and the error messages.
 - New `e2e/a11y.spec.ts`: axe on five states in both themes at two widths, and keyboard walkthroughs. Six of its seven tests failed before the fixes; the seventh guards against stealing focus. Tests: 22 unit, 10 e2e. Not tested: screen readers, Safari and Firefox.
 
+## 2026-12-24 Code review fixes
+
+- On a window taller than about 1700 px the list stopped at 20 of 826 characters: only a scroll event loaded more, and a list that fits cannot scroll. It now also checks after each page and when the window changes size.
+- The page was blank when the browser blocks storage. Reading and saving the theme no longer throws.
+- A failed first page or character now has a "Try again" button; before, the message said to refresh the page.
+- `src/apollo.test.ts` checked class names only; it now checks the address the client posts to and that the cache answers a repeat.
+- Tests: 25 unit, 12 e2e. The new behaviour tests failed before the fixes.
+
 ## Decisions
 
 See docs/decisions.md (ADR-001 keep design, ADR-002 keep npm, ADR-003 test mocking).
