@@ -37,10 +37,16 @@ describe("App", () => {
     ).toBeInTheDocument();
     await userEvent.click(await screen.findByText("Name 1"));
     expect(
-      await within(screen.getByRole("main")).findByRole("heading", {
-        level: 2,
-        name: "Rick Sanchez",
-      }),
-    ).toBeInTheDocument();
+      await within(
+        screen.getByRole("region", { name: "Character details" }),
+      ).findByRole("heading", { level: 2, name: "Rick Sanchez" }),
+    ).toHaveFocus();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Back to the list" }),
+    );
+    // The details and the list share one cached character, so the card has the new name too.
+    expect(screen.getByRole("button", { name: /Rick Sanchez/ })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement).toHaveClass("detail-name");
   });
 });

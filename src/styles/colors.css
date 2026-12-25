@@ -11,7 +11,7 @@
   --card-hover-bg: rgba(18, 18, 18, 0.05);
   --card-selected-bg: rgba(18, 18, 18, 0.1);
   --button-hover-bg: #333333;
-  --error: #ec5757;
+  --error: #d32f2f;
 }
 
 /* Dark Mode Overrides */
@@ -25,7 +25,7 @@ body.dark-mode {
   --border-color: #333333;
   --card-bg: #282828;
   --card-hover-bg: #333333;
-  --card-selected-bg: #4a4a4a;
+  --card-selected-bg: #404040;
   --button-hover-bg: #282828;
-  --error: #e13b3b;
+  --error: #ec5757;
 }

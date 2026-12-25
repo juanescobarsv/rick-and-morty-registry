@@ -15,7 +15,15 @@ function App() {
 
   const sidebarRef = useRef<HTMLElement>(null);
 
+  const detailRef = useRef<HTMLElement>(null);
+  /** The card whose details are open: focus goes from it to the details, and back. */
+  const openerRef = useRef<HTMLElement | null>(null);
+
   const handleCharacterClick = (id: string) => {
+    openerRef.current = document.activeElement as HTMLElement | null;
+    // Nothing loads for the character that is already open, so go to it directly.
+    if (id === selectedCharacterId)
+      detailRef.current?.querySelector("h2")?.focus();
     setSelectedCharacterId(id);
   };
 
@@ -54,22 +62,32 @@ function App() {
         </button>
       </header>
 
-      <div
+      <main
         className={`content-area ${selectedCharacterId ? "has-selection" : ""}`}
       >
-        <aside className="sidebar" ref={sidebarRef}>
+        <section className="sidebar" aria-label="Characters" ref={sidebarRef}>
           <CharacterList
             onCharacterClick={handleCharacterClick}
             selectedCharacterId={selectedCharacterId}
             scrollContainerRef={sidebarRef}
           />
-        </aside>
+        </section>
 
         {/* The key gives each character a new panel, so it opens scrolled to the top. */}
-        <main className="main-content" key={selectedCharacterId}>
-          <CharacterDetail characterId={selectedCharacterId} />
-        </main>
-      </div>
+        <section
+          className="main-content"
+          aria-label="Character details"
+          key={selectedCharacterId}
+          ref={detailRef}
+          // It scrolls and may hold nothing focusable, so the keyboard needs a way in.
+          tabIndex={selectedCharacterId ? 0 : undefined}
+        >
+          <CharacterDetail
+            characterId={selectedCharacterId}
+            openerRef={openerRef}
+          />
+        </section>
+      </main>
     </div>
   );
 }
