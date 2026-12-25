@@ -21,7 +21,7 @@ Public repository: https://github.com/juanescobarsv/rick-and-morty-registry. Liv
 - **Problem it solves:** shows how to consume a paginated GraphQL API with Apollo Client, including loading, empty and error states.
 - **Key capabilities:** infinite scroll pagination with `fetchMore`, character detail (status, species, gender, origin, location, first 5 episodes), persisted light/dark theme, keyboard-operable list.
 - **Tech stack:** React 19, TypeScript (strict), Vite 6, Apollo Client 3.14, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured, 2026-12-24):** 22 unit/component tests pass; coverage 97.6% statements, 95.5% branches, 100% lines (floor 80%); 3 Playwright e2e flows with the API fully mocked; production build 437 kB JS (132 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
+- **Results (measured, 2026-12-24):** 22 unit/component tests pass; coverage 97.8% statements, 95.9% branches, 100% lines (floor 80%); 10 Playwright e2e tests with the API fully mocked, including axe checks; production build 437 kB JS (132 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
 - **Status and version:** 0.1.0, 2026-12-02.
 - **Data:** real, from the public Rick and Morty API at runtime; tests use mocked data only.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
@@ -69,10 +69,10 @@ flowchart LR
 
 | Metric                     | Value (from real runs, 2026-12-24)                                                                                              |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Tests / coverage           | 22 tests; 97.6% statements, 95.5% branches, 100% functions, 100% lines                                                          |
-| E2E                        | 2 flows (browse, paginate, open, theme persistence; phone layout); any request that is neither local nor mocked fails the test  |
+| Tests / coverage           | 22 tests; 97.8% statements, 95.9% branches, 100% functions, 100% lines                                                          |
+| E2E                        | 10 tests: 3 browsing flows, 4 axe runs and 3 keyboard walkthroughs, with the API mocked                                         |
 | CI                         | `.github/workflows/ci.yml` (lint, format, typecheck, coverage, build, e2e) runs on every pull request and push to `development` |
-| Lighthouse / accessibility | mobile accessibility 100, SEO 100 (local, 2026-12-03)                                                                           |
+| Accessibility              | axe-core finds no violation in the list, details, end of list, loading and error states, both themes, 1440 and 390 px           |
 
 ## Built with agents
 

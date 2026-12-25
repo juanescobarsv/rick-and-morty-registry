@@ -112,12 +112,24 @@ const CharacterList: React.FC<CharacterListProps> = ({
         </div>
       )}
       {!hasMore && data && (
-        <p style={{ textAlign: "center", padding: "20px", color: "#666" }}>
+        <p
+          style={{
+            textAlign: "center",
+            padding: "20px",
+            color: "var(--text-secondary)",
+          }}
+        >
           You've reached the end of the list!
         </p>
       )}
       {!data?.characters?.results.length && !loading && !error && (
-        <p style={{ textAlign: "center", padding: "20px", color: "#666" }}>
+        <p
+          style={{
+            textAlign: "center",
+            padding: "20px",
+            color: "var(--text-secondary)",
+          }}
+        >
           No characters found.
         </p>
       )}
