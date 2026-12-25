@@ -108,10 +108,11 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({
       <div className="detail-section">
         <h3>Origin & Location</h3>
         <p>
-          <strong>Origin:</strong> {character.origin.name}
+          <strong>Origin:</strong> {character.origin?.name ?? "unknown"}
         </p>
         <p>
-          <strong>Last Known Location:</strong> {character.location.name}
+          <strong>Last Known Location:</strong>{" "}
+          {character.location?.name ?? "unknown"}
         </p>
       </div>
 

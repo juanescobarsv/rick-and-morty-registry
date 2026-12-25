@@ -12,8 +12,9 @@ export interface CharacterDetailItem {
   status: string;
   species: string;
   gender: string;
-  origin: CharacterOrigin;
-  location: CharacterLocation;
+  /** The API schema allows null for both. */
+  origin: CharacterOrigin | null;
+  location: CharacterLocation | null;
   image: string;
   episode: Episode[];
 }

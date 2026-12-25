@@ -43,6 +43,23 @@ describe("CharacterDetail", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows a character whose origin and location the API does not know", async () => {
+    const mock = detailMock(1);
+    const character = { ...mock.result.data.character };
+    renderDetail("1", [
+      {
+        ...mock,
+        result: {
+          data: { character: { ...character, origin: null, location: null } },
+        },
+      },
+    ] as never);
+    expect(
+      await screen.findByRole("heading", { name: "Rick Sanchez" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("unknown")).toHaveLength(2);
+  });
+
   it("shows not found when the API returns no character", async () => {
     renderDetail("9", [
       {

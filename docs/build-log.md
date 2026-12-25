@@ -55,6 +55,11 @@
 - `src/apollo.test.ts` checked class names only; it now checks the address the client posts to and that the cache answers a repeat.
 - Tests: 25 unit, 12 e2e. The new behaviour tests failed before the fixes.
 
+## 2026-12-25 Missing origin or location
+
+- The API schema allows null for a character's origin and location, but the types here did not, and a null blanked the page. Both now show "unknown". No character with a null was found; the case comes from the schema.
+- Tests: 26 unit, 12 e2e. The new test failed before the fix.
+
 ## Decisions
 
 See docs/decisions.md (ADR-001 keep design, ADR-002 keep npm, ADR-003 test mocking).
