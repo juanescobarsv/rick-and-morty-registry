@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MockedProvider } from "@apollo/client/testing";
 import CharacterDetail from "./CharacterDetail";
 import { GET_CHARACTER_DETAILS } from "../graphql/queries";
@@ -52,14 +53,25 @@ describe("CharacterDetail", () => {
     expect(await screen.findByText("Character not found")).toBeInTheDocument();
   });
 
-  it("shows the error message on a network error", async () => {
+  it("shows the error message on a network error, and can try again", async () => {
     renderDetail("1", [
       {
         request: { query: GET_CHARACTER_DETAILS, variables: { id: "1" } },
         error: new Error("boom"),
       },
+      {
+        request: { query: GET_CHARACTER_DETAILS, variables: { id: "1" } },
+        error: new Error("boom again"),
+      },
+      detailMock(1),
     ] as never);
     expect(await screen.findByText("Error: boom")).toBeInTheDocument();
     expect(screen.getByText("Oops! Something went wrong.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Error: boom again")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(
+      await screen.findByRole("heading", { name: "Rick Sanchez" }),
+    ).toBeInTheDocument();
   });
 });

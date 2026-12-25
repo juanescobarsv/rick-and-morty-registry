@@ -12,6 +12,8 @@ const renderApp = () =>
   );
 
 describe("App", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("toggles the theme and persists it", async () => {
     renderApp();
     const toggle = screen.getByRole("button", { name: "Toggle theme" });
@@ -27,6 +29,16 @@ describe("App", () => {
   it("starts in dark mode when saved", () => {
     localStorage.setItem("theme", "dark");
     renderApp();
+    expect(document.body.className).toBe("dark-mode");
+  });
+
+  it("still renders and switches theme when the browser blocks storage", async () => {
+    vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
+      throw new DOMException("Access is denied", "SecurityError");
+    });
+    renderApp();
+    expect(await screen.findByText("Name 1")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Toggle theme" }));
     expect(document.body.className).toBe("dark-mode");
   });
 

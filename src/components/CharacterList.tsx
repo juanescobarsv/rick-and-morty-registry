@@ -21,7 +21,7 @@ const CharacterList: React.FC<CharacterListProps> = ({
   selectedCharacterId,
   scrollContainerRef,
 }) => {
-  const { data, loading, error, fetchMore } = useQuery<
+  const { data, loading, error, fetchMore, refetch } = useQuery<
     GetCharactersData,
     GetCharactersVariables
   >(GET_CHARACTERS, {
@@ -32,6 +32,7 @@ const CharacterList: React.FC<CharacterListProps> = ({
   const [hasMore, setHasMore] = useState<boolean>(true);
   const [loadMoreFailed, setLoadMoreFailed] = useState(false);
   const isFetchingMore = useRef(false);
+  const [requestsDone, setRequestsDone] = useState(0);
 
   const nextPage = data?.characters.info.next;
 
@@ -59,6 +60,9 @@ const CharacterList: React.FC<CharacterListProps> = ({
       setLoadMoreFailed(true);
     } finally {
       isFetchingMore.current = false;
+      // The new cards can be on screen before this line runs. Counting makes
+      // the effect below check again whether they fill the window.
+      setRequestsDone((count) => count + 1);
     }
   }, [fetchMore, nextPage]);
 
@@ -74,16 +78,37 @@ const CharacterList: React.FC<CharacterListProps> = ({
     const container = scrollContainerRef.current;
     if (!container) return;
 
-    const handleScroll = () => {
+    const loadIfNearEnd = () => {
       const { scrollTop, scrollHeight, clientHeight } = container;
       if (scrollTop + clientHeight >= scrollHeight - 100) void loadMore();
     };
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, [loading, data, nextPage, loadMoreFailed, loadMore, scrollContainerRef]);
+    // On a tall window the cards may not fill the list, and then it cannot scroll.
+    loadIfNearEnd();
+    container.addEventListener("scroll", loadIfNearEnd);
+    window.addEventListener("resize", loadIfNearEnd);
+    return () => {
+      container.removeEventListener("scroll", loadIfNearEnd);
+      window.removeEventListener("resize", loadIfNearEnd);
+    };
+  }, [
+    loading,
+    data,
+    nextPage,
+    loadMoreFailed,
+    loadMore,
+    requestsDone,
+    scrollContainerRef,
+  ]);
 
-  if (error) return <ErrorMessage message={`Error: ${error.message}`} />;
+  if (error)
+    return (
+      <ErrorMessage
+        message={`Error: ${error.message}`}
+        // A second failure is shown through `error`.
+        onRetry={() => void refetch().catch(() => {})}
+      />
+    );
 
   return (
     <div className="character-list-container">

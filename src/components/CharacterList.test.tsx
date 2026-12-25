@@ -10,6 +10,7 @@ function setup(
   mocks: unknown[],
   onClick = vi.fn(),
   selected: string | null = null,
+  clientHeight = 500,
 ) {
   const ref = createRef<HTMLElement>();
   render(
@@ -23,15 +24,20 @@ function setup(
       </aside>
     </MockedProvider>,
   );
+  setHeights(screen.getByTestId("scroller"), 5000, clientHeight);
   return { onClick };
 }
 
-function scrollToBottom(el: HTMLElement) {
-  Object.defineProperty(el, "scrollHeight", {
-    configurable: true,
-    value: 1000,
+/** jsdom has no layout, so the tests say how tall the list and its window are. */
+function setHeights(el: HTMLElement, scrollHeight: number, clientHeight = 500) {
+  Object.defineProperties(el, {
+    scrollHeight: { configurable: true, value: scrollHeight },
+    clientHeight: { configurable: true, value: clientHeight },
   });
-  Object.defineProperty(el, "clientHeight", { configurable: true, value: 500 });
+}
+
+function scrollToBottom(el: HTMLElement) {
+  setHeights(el, 1000);
   el.scrollTop = 450;
   fireEvent.scroll(el);
 }
@@ -104,18 +110,33 @@ describe("CharacterList", () => {
     ]);
     await screen.findByText("Name 1");
     const el = screen.getByTestId("scroller");
-    Object.defineProperty(el, "scrollHeight", {
-      configurable: true,
-      value: 5000,
-    });
-    Object.defineProperty(el, "clientHeight", {
-      configurable: true,
-      value: 500,
-    });
     fireEvent.scroll(el);
     await new Promise((r) => setTimeout(r, 50));
     expect(page2).not.toHaveBeenCalled();
     expect(screen.queryByText("Name 2")).not.toBeInTheDocument();
+  });
+
+  it("keeps loading without a scroll while the cards do not fill the window", async () => {
+    setup(
+      [listMock(1, ["1"], 2), listMock(2, ["2"], 3), listMock(3, ["3"], null)],
+      vi.fn(),
+      null,
+      5000,
+    );
+    expect(await screen.findByText("Name 3")).toBeInTheDocument();
+    expect(
+      await screen.findByText("You've reached the end of the list!"),
+    ).toBeInTheDocument();
+  });
+
+  it("loads more when the window grows past the last card", async () => {
+    setup([listMock(1, ["1"], 2), listMock(2, ["2"], null)]);
+    await screen.findByText("Name 1");
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByText("Name 2")).not.toBeInTheDocument();
+    setHeights(screen.getByTestId("scroller"), 5000, 5000);
+    fireEvent(window, new Event("resize"));
+    expect(await screen.findByText("Name 2")).toBeInTheDocument();
   });
 
   it("shows an empty state when the API returns no characters", async () => {
@@ -123,13 +144,22 @@ describe("CharacterList", () => {
     expect(await screen.findByText("No characters found.")).toBeInTheDocument();
   });
 
-  it("shows the error message when the query fails", async () => {
+  it("shows the error message when the query fails, and can try again", async () => {
     setup([
       {
         request: { query: GET_CHARACTERS, variables: { page: 1 } },
         error: new Error("offline"),
       },
+      {
+        request: { query: GET_CHARACTERS, variables: { page: 1 } },
+        error: new Error("still offline"),
+      },
+      listMock(1, ["1"], null),
     ]);
     expect(await screen.findByText("Error: offline")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Error: still offline")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Name 1")).toBeInTheDocument();
   });
 });

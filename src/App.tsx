@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import CharacterList from "./components/CharacterList";
 import CharacterDetail from "./components/CharacterDetail";
+import { readTheme, saveTheme, type Theme } from "./utils/theme";
 import "./styles/App.css";
 import "./styles/character-list.css";
 import "./styles/character-details.css";
@@ -27,14 +28,11 @@ function App() {
     setSelectedCharacterId(id);
   };
 
-  const [theme, setTheme] = useState<string>(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme || "light";
-  });
+  const [theme, setTheme] = useState<Theme>(readTheme);
 
   useEffect(() => {
     document.body.className = theme === "dark" ? "dark-mode" : "";
-    localStorage.setItem("theme", theme);
+    saveTheme(theme);
   }, [theme]);
 
   const toggleTheme = () => {
