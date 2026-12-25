@@ -67,12 +67,12 @@ flowchart LR
 
 ## Quality
 
-| Metric                     | Value (from real runs, 2026-12-24)                                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Tests / coverage           | 22 tests; 97.6% statements, 95.5% branches, 100% functions, 100% lines                                                          |
-| E2E                        | 2 flows (browse, paginate, open, theme persistence; phone layout); any request that is neither local nor mocked fails the test  |
-| CI                         | `.github/workflows/ci.yml` (lint, format, typecheck, coverage, build, e2e) runs on every pull request and push to `development` |
-| Lighthouse / accessibility | mobile accessibility 100, SEO 100 (local, 2026-12-03)                                                                           |
+| Metric                     | Value (from real runs, 2026-12-24)                                                                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tests / coverage           | 22 tests; 97.6% statements, 95.5% branches, 100% functions, 100% lines                                                                                            |
+| E2E                        | 3 flows (browse, paginate, open and theme; phone layout; a newly opened character starts at the top); any request that is neither local nor mocked fails the test |
+| CI                         | `.github/workflows/ci.yml` (lint, format, typecheck, coverage, build, e2e) runs on every pull request and push to `development`                                   |
+| Lighthouse / accessibility | mobile accessibility 100, SEO 100 (local, 2026-12-03)                                                                                                             |
 
 ## Built with agents
 
