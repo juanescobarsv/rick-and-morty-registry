@@ -35,6 +35,10 @@
 - `npm run demo:gif` failed since the heading change in #13; fixed, and the media were captured again.
 - package.json version set to 0.1.0 to match the tag. Internal agent protocol files removed.
 
+## 2026-12-24 Second audit pass, as a visitor
+
+- The detail panel kept the scroll position of the previous character, so the next name could be cut off. Each character now opens from the top. A new e2e test covers it and failed before the fix (3 e2e flows, 22 unit tests).
+
 ## Decisions
 
 See docs/decisions.md (ADR-001 keep design, ADR-002 keep npm, ADR-003 test mocking).

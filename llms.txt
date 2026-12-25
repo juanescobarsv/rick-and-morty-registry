@@ -4,5 +4,5 @@ Portfolio with all projects: https://juanescobar.vercel.app
 - Repo: https://github.com/juanescobarsv/rick-and-morty-registry. Live: https://graph-ql-challenge.vercel.app
 
 - Stack: React 19, TypeScript strict, Vite 6, Apollo Client 3.13, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, npm.
-- Results (2026-12-24): 22 tests, 97.6% statement coverage, 2 mocked-API e2e flows, 425 kB JS (129 kB gzip).
+- Results (2026-12-24): 22 tests, 97.6% statement coverage, 3 mocked-API e2e flows, 425 kB JS (129 kB gzip).
 - Docs: README.md, docs/decisions.md, docs/build-log.md
