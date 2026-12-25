@@ -21,7 +21,7 @@ Public repository: https://github.com/juanescobarsv/rick-and-morty-registry. Liv
 - **Problem it solves:** shows how to consume a paginated GraphQL API with Apollo Client, including loading, empty and error states.
 - **Key capabilities:** infinite scroll pagination with `fetchMore`, character detail (status, species, gender, origin, location, first 5 episodes), persisted light/dark theme, keyboard-operable list.
 - **Tech stack:** React 19, TypeScript (strict), Vite 6, Apollo Client 3.14, GraphQL 16, plain CSS, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured, 2026-12-24):** 22 unit/component tests pass; coverage 97.6% statements, 95.5% branches, 100% lines (floor 80%); 3 Playwright e2e flows with the API fully mocked; production build 425 kB JS (129 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
+- **Results (measured, 2026-12-24):** 22 unit/component tests pass; coverage 97.6% statements, 95.5% branches, 100% lines (floor 80%); 3 Playwright e2e flows with the API fully mocked; production build 437 kB JS (132 kB gzip). Reproduce: `npm run test:coverage`, `npm run e2e`, `npm run build`.
 - **Status and version:** 0.1.0, 2026-12-02.
 - **Data:** real, from the public Rick and Morty API at runtime; tests use mocked data only.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
